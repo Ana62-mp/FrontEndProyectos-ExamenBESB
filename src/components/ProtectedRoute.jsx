@@ -1,17 +1,18 @@
-import { useAuth } from "../context/AuthContext";
 import { Navigate, Outlet } from "react-router-dom";
-function ProtectedRoute(){
-    const {token} = useAuth();
+import { useAuth } from "../context/AuthContext";
 
-    if(!token){
-        return(
-            <Navigate to={"/login"} replace></Navigate>
-        ) 
-    }else{
-        return(
-            <Outlet/> //lleva a la ruta que se quiere ver desde el inicio
-        )
+function ProtectedRoute({ rolesPermitidos }) {
+    const { token, rol } = useAuth();
+
+    if (!token) {
+        return <Navigate to="/login" replace />;
     }
+
+    if (rolesPermitidos && !rolesPermitidos.includes(rol)) {
+        return <Navigate to="/dashboard" replace />;
+    }
+
+    return <Outlet />;
 }
 
 export default ProtectedRoute;
