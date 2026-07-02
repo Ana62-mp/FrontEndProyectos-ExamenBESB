@@ -7,11 +7,10 @@ import Login from "./pages/Login";
 import Registro from "./pages/Registro";
 import Dashboard from "./pages/Dashboard";
 import VerProyectos from "./pages/VerProyectos";
-import RegistrarProyecto from "./pages/RegistrarProyecto";
 import CrearTarea from "./pages/CrearTarea";
 import PaginaNoEncontrada from "./pages/PaginaNoEncontrada";
 
-import "./styles/App.css";
+import './App.css'
 
 function App() {
   return (
@@ -29,7 +28,6 @@ function App() {
           </Route>
 
           <Route element={<ProtectedRoute rolesPermitidos={["ADMIN"]} />}>
-            <Route path="/registrar-proyecto" element={<RegistrarProyecto />} />
             <Route path="/crear-tarea" element={<CrearTarea />} />
           </Route>
 
